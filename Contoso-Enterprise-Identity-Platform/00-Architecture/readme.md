@@ -1,5 +1,6 @@
 # Architecture
 
+By Shawn Thomas · [Platform overview](../readme.md) · [Next](../01-Enterprise-Active-Directory/README.md)
 
 ## Overview
 
@@ -9,18 +10,17 @@ Rather than focusing on a single technology, this project demonstrates how multi
 
 ---
 
-# Architecture Diagram
+## Architecture Diagram
 
 > **Enterprise Identity Platform**
 
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/81fa6ef8-1037-451d-9606-eaa7e8bd4057" />
-
+<img width="1536" height="1024" alt="Screenshot: Architecture Diagram" src="https://github.com/user-attachments/assets/81fa6ef8-1037-451d-9606-eaa7e8bd4057" />
 
 ---
 
-# Project Relationships
+## Project Relationships
 
-Each folder in this repository represents a component of the overall enterprise identity platform.
+Each row is a part of the overall identity platform. Zero Trust is the principle behind all of them.
 
 | Project | Purpose |
 |----------|---------|
@@ -32,23 +32,23 @@ Each folder in this repository represents a component of the overall enterprise 
 | Privileged Identity Management | Administrative identity security |
 | Identity Governance | Identity lifecycle and compliance |
 | Enterprise Applications | Application identity integration |
-| PowerShell Automation | Automated identity provisioning |
-| Identity Attack Lab | Identity attack simulation |
-| Microsoft Defender XDR | Endpoint detection and response |
-| Microsoft Sentinel | SIEM and threat hunting |
+| PowerShell Automation | Automatic identity and access updates |
+| Identity Attack Lab (planned) | Identity attack simulation |
+| Microsoft Defender XDR (planned) | Endpoint detection and response |
+| Microsoft Sentinel | Log collection (threat hunting is planned) |
 | Zero Trust | Identity security architecture |
 
 ---
 
-# Architecture Components
+## Architecture Components
 
-## Microsoft Azure
+### Microsoft Azure
 
 Azure provides the cloud infrastructure used to host identity services, role-based access control, enterprise resources, and security services.
 
 ---
 
-## Microsoft Entra ID
+### Microsoft Entra ID
 
 Microsoft Entra ID serves as the cloud identity provider for authentication, authorization, and identity management.
 
@@ -63,24 +63,24 @@ Responsibilities include:
 
 ---
 
-## Azure RBAC
+### Azure RBAC
 
 Azure Role-Based Access Control (RBAC) implements least-privilege access by assigning permissions through built-in Azure roles.
 
 Examples include:
 
-- Virtual Machine Administrator
+- Virtual Machine Contributor
 - Reader
 - Contributor
 - Resource Group permissions
 
 ---
 
-## Conditional Access
+### Conditional Access
 
 Conditional Access evaluates authentication requests before access is granted.
 
-Policies implemented include:
+Policies designed and tested in report-only mode include:
 
 - Require MFA for administrators
 - Require MFA for all users
@@ -91,9 +91,9 @@ Policies implemented include:
 
 ---
 
-## Hybrid Identity (Cloud Sync)
+### Hybrid Identity (Connect Sync)
 
-Microsoft Entra Cloud Sync securely synchronizes identities between the on-premises Active Directory environment and Microsoft Entra ID.
+Microsoft Entra Connect Sync securely synchronizes identities between the on-premises Active Directory environment and Microsoft Entra ID.
 
 Hybrid identity provides:
 
@@ -104,7 +104,7 @@ Hybrid identity provides:
 
 ---
 
-## Active Directory Domain Services
+### Active Directory Domain Services
 
 The on-premises Active Directory environment provides centralized identity administration.
 
@@ -118,13 +118,13 @@ Implemented components include:
 
 ---
 
-## PowerShell Joiner-Mover-Leaver Automation
+### PowerShell Joiner-Mover-Leaver Automation
 
-PowerShell automates the identity lifecycle by provisioning and managing user accounts based on HR-driven processes.
+PowerShell automates the identity lifecycle by updating user accounts and access from HR data.
 
 Automated tasks include:
 
-- User provisioning
+- Identity attribute updates
 - Department placement
 - Security group assignment
 - Account updates
@@ -132,7 +132,7 @@ Automated tasks include:
 
 ---
 
-## Enterprise Resources
+### Enterprise Resources
 
 Enterprise resources represent the systems protected by the identity platform.
 
@@ -146,11 +146,11 @@ Examples include:
 
 ---
 
-## Microsoft Defender XDR
+### Microsoft Defender XDR (planned)
 
-Microsoft Defender XDR provides endpoint detection and response (EDR) capabilities.
+Microsoft Defender XDR will provide endpoint detection and response (EDR).
 
-Functions include:
+Planned functions:
 
 - Threat detection
 - Endpoint investigation
@@ -159,32 +159,28 @@ Functions include:
 
 ---
 
-## Microsoft Sentinel
+### Microsoft Sentinel
 
 Microsoft Sentinel serves as the Security Information and Event Management (SIEM) platform.
 
-Capabilities include:
+In place: log collection and a first KQL query.
 
-- Log collection
-- Threat hunting
-- KQL queries
-- Analytics rules
-- Incident investigation
+Planned: threat hunting, analytics rules and incident investigation.
 
 ---
 
-# Authentication & Access Flow
+## Authentication & Access Flow
 
 1. User identities are created and managed within Active Directory.
-2. Microsoft Entra Cloud Sync synchronizes identities to Microsoft Entra ID.
+2. Microsoft Entra Connect Sync synchronizes identities to Microsoft Entra ID.
 3. Users authenticate through Microsoft Entra ID.
 4. Conditional Access evaluates authentication requests using identity, device, location, and risk signals.
 5. Azure RBAC authorizes access to enterprise resources using least-privilege principles.
-6. Microsoft Defender XDR and Microsoft Sentinel continuously monitor the environment for security events and threats.
+6. Microsoft Sentinel collects Azure activity logs. Monitoring with Microsoft Defender XDR and detection rules are planned.
 
 ---
 
-# Security Principles
+## Security Principles
 
 The architecture was designed around modern identity security principles:
 
@@ -199,13 +195,13 @@ The architecture was designed around modern identity security principles:
 
 ---
 
-# Technologies Used
+## Technologies Used
 
 ### Identity
 
 - Active Directory Domain Services
 - Microsoft Entra ID
-- Microsoft Entra Cloud Sync
+- Microsoft Entra Connect Sync
 
 ### Cloud
 
@@ -215,7 +211,7 @@ The architecture was designed around modern identity security principles:
 ### Security
 
 - Microsoft Entra Conditional Access
-- Microsoft Defender XDR
+- Microsoft Defender XDR (planned)
 - Microsoft Sentinel
 
 ### Automation
@@ -225,7 +221,7 @@ The architecture was designed around modern identity security principles:
 
 ---
 
-# Conclusion
+## Conclusion
 
 The Contoso Enterprise Identity Platform demonstrates how modern organizations integrate identity, authentication, authorization, automation, and security into a unified hybrid identity architecture.
 

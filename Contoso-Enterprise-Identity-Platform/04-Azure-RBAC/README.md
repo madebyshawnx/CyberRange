@@ -1,5 +1,7 @@
 # Azure Role-Based Access Control (RBAC)
 
+By Shawn Thomas · [Platform overview](../readme.md) · [Previous](../03-Hybrid-Identity/README.md) · [Next](../05-Conditional-Access/README.md)
+
 ## Overview
 
 This project implements group-based Azure Role-Based Access Control (RBAC) for the ACHATECH enterprise environment.
@@ -57,13 +59,12 @@ Key attributes included:
 - On-premises sync enabled: `Yes`
 - On-premises domain: `achatech.local`
 - On-premises account: `Chris.w`
-- Microsoft Entra UPN: `Chris.w@tajacha3outlook.onmicrosoft.com`
+- Microsoft Entra UPN: `Chris.w@yourtenant.onmicrosoft.com` (tenant name replaced)
 - Distinguished Name: `CN=Chris Walker,OU=Sales,DC=achatech,DC=local`
 
 ### Evidence — Hybrid Identity
 
-<img width="570" height="293" alt="image" src="https://github.com/user-attachments/assets/a99bb8fd-dc0e-437e-aee3-7451a4e78476" />
-
+<img width="570" height="293" alt="Screenshot: Hybrid Identity" src="https://github.com/user-attachments/assets/a99bb8fd-dc0e-437e-aee3-7451a4e78476" />
 
 This confirms that Azure authorization is being applied to an identity originating from the on-premises Active Directory environment rather than to a duplicate cloud-created account.
 
@@ -77,7 +78,7 @@ Instead, the existing synchronized Microsoft Entra identity is retrieved using a
 
 ```hcl
 data "azuread_user" "chris_walker" {
-  user_principal_name = "Chris.w@tajacha3outlook.onmicrosoft.com"
+  user_principal_name = "Chris.w@yourtenant.onmicrosoft.com"
 }
 ```
 
@@ -135,8 +136,7 @@ Terraform therefore manages the authorization relationship while Microsoft Entra
 
 ### Evidence — Security Group Membership
 
-<img width="900" height="597" alt="image" src="https://github.com/user-attachments/assets/da48ea41-8aad-4bbc-9e82-2b371dcb8e8a" />
-
+<img width="900" height="597" alt="Screenshot: Security Group Membership" src="https://github.com/user-attachments/assets/da48ea41-8aad-4bbc-9e82-2b371dcb8e8a" />
 
 The Microsoft Entra admin center confirms that Chris Walker is a direct member of `ACHATECH-VM-Admins`.
 
@@ -182,9 +182,7 @@ This means members of `ACHATECH-VM-Admins` receive VM management permissions wit
 
 ### Evidence — Azure RBAC Assignment
 
-<img width="621" height="607" alt="image" src="https://github.com/user-attachments/assets/27eb8e77-0d82-4eb8-a9dc-c9e7ec33ecbc" />
-
-
+<img width="621" height="607" alt="Screenshot: Azure RBAC Assignment" src="https://github.com/user-attachments/assets/27eb8e77-0d82-4eb8-a9dc-c9e7ec33ecbc" />
 
 The Azure IAM configuration confirms:
 
@@ -207,8 +205,7 @@ Azure confirmed:
 
 ### Evidence — Effective Access
 
-<img width="900" height="590" alt="image" src="https://github.com/user-attachments/assets/557f232e-166f-4c5f-9ebc-034cdf5adfa4" />
-
+<img width="900" height="590" alt="Screenshot: Effective Access" src="https://github.com/user-attachments/assets/557f232e-166f-4c5f-9ebc-034cdf5adfa4" />
 
 This validates the complete authorization chain:
 
@@ -242,8 +239,7 @@ Role assignments: 0
 
 for Sarah at the `ACHATECH-Production` scope.
 
-<img width="961" height="437" alt="image" src="https://github.com/user-attachments/assets/beb5f823-728f-4941-8350-9c16622a6878" />
-
+<img width="961" height="437" alt="Screenshot: Least-Privilege Validation" src="https://github.com/user-attachments/assets/beb5f823-728f-4941-8350-9c16622a6878" />
 
 This demonstrates that synchronization into Microsoft Entra ID does not automatically provide access to Azure resources.
 

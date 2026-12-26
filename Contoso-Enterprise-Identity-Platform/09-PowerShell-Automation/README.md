@@ -1,12 +1,16 @@
 # PowerShell Automation
 
+By Shawn Thomas · [Platform overview](../readme.md) · [Previous](../08-Enterprise-Applications/README.md) · [Next](../11-Microsoft-Defender-XDR/README.md)
+
 ## Overview
 
-This module automates identity lifecycle reconciliation between authoritative HR data and Active Directory
+This module automates identity lifecycle reconciliation between authoritative HR data and Active Directory.
 
 The PowerShell engine evaluates the desired identity state defined by HR against the current Active Directory state and automatically reconciles identity attributes and department-based access.
 
 The workflow supports **Joiner, Mover, and Leaver (JML)** lifecycle operations while maintaining a timestamped audit trail.
+
+> The script and the HR file aren't in this repo.
 
 ---
 
@@ -142,8 +146,7 @@ The final reconciliation run processed all 10 employee identities after mover an
 
 The final audit state demonstrates successful access validation, manager reconciliation, completed offboarding, and convergence to the HR-defined desired state.
 
-<img width="757" height="861" alt="image" src="https://github.com/user-attachments/assets/8a5adf7e-ac23-456c-be9e-a74152df5937" />
-
+<img width="757" height="861" alt="Screenshot: Execution Evidence" src="https://github.com/user-attachments/assets/8a5adf7e-ac23-456c-be9e-a74152df5937" />
 
 The final state confirms that Active Directory converged to the HR-defined desired state with no unnecessary access changes.
 

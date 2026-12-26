@@ -1,5 +1,7 @@
 # Microsoft Entra ID
 
+By Shawn Thomas · [Platform overview](../readme.md) · [Previous](../01-Enterprise-Active-Directory/README.md) · [Next](../03-Hybrid-Identity/README.md)
+
 ## Overview
 
 This project demonstrates the deployment and administration of Microsoft Entra ID as the cloud identity platform within the Contoso Enterprise Identity Platform.
@@ -8,7 +10,7 @@ Microsoft Entra ID provides centralized cloud identity management, authenticatio
 
 ---
 
-# Objectives
+## Objectives
 
 The objectives of this project were to:
 
@@ -22,13 +24,13 @@ The objectives of this project were to:
 
 ---
 
-# Microsoft Entra ID Architecture
+## Microsoft Entra ID Architecture
 
-![Microsoft Entra ID Architecture](architecture.png)
+The platform's diagram is on [the main page](../readme.md#architecture), and each part is explained in [00-Architecture](../00-Architecture/readme.md).
 
 ---
 
-# Environment
+## Environment
 
 ### Platform
 
@@ -38,7 +40,7 @@ The objectives of this project were to:
 
 ---
 
-# Cloud User Management
+## Cloud User Management
 
 Microsoft Entra ID was configured to centrally manage cloud identities and administrative accounts.
 
@@ -50,12 +52,11 @@ Administrative tasks included:
 - Managing user properties
 - Enabling administrative accounts
 
-<img width="937" height="747" alt="image" src="https://github.com/user-attachments/assets/d3285b1f-4094-492a-bdd8-186148ae77e1" />
-
+<img width="937" height="747" alt="Screenshot: Cloud User Management" src="https://github.com/user-attachments/assets/d3285b1f-4094-492a-bdd8-186148ae77e1" />
 
 ---
 
-# Group Management
+## Group Management
 
 Security groups were created to simplify permission management and administrative delegation.
 
@@ -66,13 +67,11 @@ Examples include:
 - IT Administrators
 - Security Administrators
 
-### Screenshot
-
-<img width="1244" height="842" alt="image" src="https://github.com/user-attachments/assets/51f73064-6ba2-450c-a14b-428a7868dad8" />
+<img width="1244" height="842" alt="Screenshot: Group Management" src="https://github.com/user-attachments/assets/51f73064-6ba2-450c-a14b-428a7868dad8" />
 
 ---
 
-# Administrative Roles
+## Administrative Roles
 
 Administrative roles were assigned using Microsoft Entra's built-in role-based administration model.
 
@@ -84,12 +83,11 @@ Examples include:
 
 Role assignments follow the principle of least privilege by granting only the permissions required for administrative tasks.
 
-<img width="1260" height="372" alt="image" src="https://github.com/user-attachments/assets/18d22899-deda-41ba-8826-de17355c6c05" />
-
+<img width="1260" height="372" alt="Screenshot: Administrative Roles" src="https://github.com/user-attachments/assets/18d22899-deda-41ba-8826-de17355c6c05" />
 
 ---
 
-# Licensing
+## Licensing
 
 Microsoft Entra licensing enables advanced identity and security capabilities.
 
@@ -98,14 +96,12 @@ Configured licensing supports features such as:
 - Conditional Access
 - Identity Protection
 - Identity Governance
-- Azure RBAC integration
 
-<img width="800" height="471" alt="image" src="https://github.com/user-attachments/assets/1094421b-c8a0-4b7c-b658-f45123f7e413" />
-
+<img width="800" height="471" alt="Screenshot: Licensing" src="https://github.com/user-attachments/assets/1094421b-c8a0-4b7c-b658-f45123f7e413" />
 
 ---
 
-# Authentication
+## Authentication
 
 Microsoft Entra ID provides centralized authentication for cloud resources.
 
@@ -119,7 +115,7 @@ Authentication capabilities include:
 
 ---
 
-# Security Principles
+## Security Principles
 
 This implementation demonstrates:
 
@@ -132,7 +128,7 @@ This implementation demonstrates:
 
 ---
 
-# Technologies Used
+## Technologies Used
 
 - Microsoft Entra ID
 - Microsoft Azure
@@ -141,7 +137,7 @@ This implementation demonstrates:
 
 ---
 
-# Skills Demonstrated
+## Skills Demonstrated
 
 - Cloud Identity Administration
 - User Management
@@ -152,7 +148,7 @@ This implementation demonstrates:
 
 ---
 
-# Outcome
+## Outcome
 
 A centralized Microsoft Entra ID environment was deployed to provide cloud identity management for the Contoso Enterprise Identity Platform.
 

@@ -1,5 +1,7 @@
 # Hybrid Identity — Active Directory to Microsoft Entra ID
 
+By Shawn Thomas · [Platform overview](../readme.md) · [Previous](../02-Microsoft-Entra-ID/README.md) · [Next](../04-Azure-RBAC/README.md)
+
 ## Overview
 
 Implemented a hybrid identity architecture connecting the on-premises
@@ -16,6 +18,7 @@ to Microsoft Entra ID using Password Hash Synchronization (PHS).
 
 ## Architecture
 
+```text
 On-Premises Active Directory
         |
         v
@@ -23,6 +26,7 @@ Microsoft Entra Connect Sync
         |
         v
 Microsoft Entra ID
+```
 
 ### Environment
 
@@ -49,8 +53,7 @@ synchronized to Microsoft Entra ID.
 
 ### Evidence — Active Directory Structure
 
-<img width="958" height="1006" alt="image" src="https://github.com/user-attachments/assets/5db8d4dd-2a38-4c47-b45d-54edb4c7ba83" />
-
+<img width="958" height="1006" alt="Screenshot: Active Directory Structure" src="https://github.com/user-attachments/assets/5db8d4dd-2a38-4c47-b45d-54edb4c7ba83" />
 
 **What this demonstrates:**  
 An established on-premises Active Directory identity source with
@@ -102,8 +105,7 @@ Despite these checks, the provisioning-agent timeout persisted.
 
 ### Evidence — Cloud Sync Failure
 
-<img width="865" height="327" alt="image" src="https://github.com/user-attachments/assets/515d3726-c996-4b38-b10e-72c46b683679" />
-
+<img width="865" height="327" alt="Screenshot: Cloud Sync Failure" src="https://github.com/user-attachments/assets/515d3726-c996-4b38-b10e-72c46b683679" />
 
 **What this demonstrates:**  
 Identification and investigation of a persistent hybrid identity
@@ -137,7 +139,7 @@ entire directory indiscriminately.
 
 ### Evidence — OU Filtering
 
-<img width="957" height="978" alt="image" src="https://github.com/user-attachments/assets/3dfc2786-ca6b-4270-a508-7b322b7ab0dd" />
+<img width="957" height="978" alt="Screenshot: OU Filtering" src="https://github.com/user-attachments/assets/3dfc2786-ca6b-4270-a508-7b322b7ab0dd" />
 
 **What this demonstrates:**  
 Controlled synchronization scope based on organizational requirements
@@ -161,8 +163,7 @@ The synchronization process completed:
 
 ### Evidence — Successful Synchronization Engine
 
-<img width="956" height="981" alt="image" src="https://github.com/user-attachments/assets/f332b02c-414b-4447-a48a-f1e90ba3cd73" />
-
+<img width="956" height="981" alt="Screenshot: Successful Synchronization Engine" src="https://github.com/user-attachments/assets/f332b02c-414b-4447-a48a-f1e90ba3cd73" />
 
 **What this demonstrates:**  
 Successful processing of identities through the Microsoft Entra Connect
@@ -175,7 +176,7 @@ synchronization engine from import through cloud export.
 The final validation was performed directly within Microsoft Entra ID.
 
 On-premises Active Directory identities, including departmental users,
-were successfully created/synchronized in the Microsoft Entra tenant.
+were successfully synchronized in the Microsoft Entra tenant.
 
 This confirmed the complete identity synchronization path:
 
@@ -183,8 +184,7 @@ Active Directory → Entra Connect Sync → Microsoft Entra ID
 
 ### Evidence — Synchronized Identities
 
-<img width="778" height="635" alt="image" src="https://github.com/user-attachments/assets/0e89de4c-2b92-4201-a2e1-02ee7a761f63" />
-
+<img width="778" height="635" alt="Screenshot: Synchronized Identities" src="https://github.com/user-attachments/assets/0e89de4c-2b92-4201-a2e1-02ee7a761f63" />
 
 **What this demonstrates:**  
 On-premises identities successfully reaching Microsoft Entra ID,
@@ -200,6 +200,7 @@ Microsoft Entra ID.
 
 Final identity flow:
 
+```text
 On-Premises Active Directory
         |
         |  Identity + Password Hash Synchronization
@@ -214,6 +215,7 @@ Microsoft Entra ID
         +--> Privileged Identity Management
         +--> Identity Governance
         +--> Enterprise Applications
+```
 
 This provides the identity foundation for implementing additional
 Zero Trust and identity-security controls throughout the enterprise

@@ -1,5 +1,8 @@
-
 # Microsoft 365 Business Email Compromise (MFA Fatigue)
+
+By Shawn Thomas · [All labs](../README.md)
+
+> **This is a training exercise.** The people, company, messages and sign-ins belong to a simulated company in a training lab. No real company was attacked.
 
 ## Platforms and Languages Leveraged
 
@@ -11,15 +14,15 @@
 
 ---
 
-# Scenario
+## Scenario
 
-A finance employee reported receiving multiple unexpected Microsoft Authenticator push notifications before losing access to their Microsoft 365 account. Shortly afterward, another employee received an email requesting updated banking details for an invoice.
+A finance employee reported receiving multiple unexpected Microsoft Authenticator push notifications before losing access to their Microsoft 365 account. Shortly afterward, another employee received an email with updated banking details for an invoice.
 
 Management suspected a Business Email Compromise (BEC) attack resulting from an MFA fatigue campaign. The objective of this investigation was to determine how the attacker gained access, identify any persistence mechanisms, determine the scope of the compromise, and recommend containment actions.
 
 ---
 
-## High-Level Investigation Plan
+### High-Level Investigation Plan
 
 - Review **SigninLogs** for repeated MFA requests and successful authentication.
 - Identify the attacker's source IP address.
@@ -33,9 +36,9 @@ Management suspected a Business Email Compromise (BEC) attack resulting from an 
 
 ---
 
-# Steps Taken
+## Steps Taken
 
-## 1. Investigated Sign-in Activity
+### 1. Investigated Sign-in Activity
 
 The investigation began by reviewing Azure AD sign-in logs during the suspected compromise window. Multiple authentication attempts requiring strong authentication were observed before a successful login occurred.
 
@@ -50,7 +53,7 @@ SigninLogs
 | project-away OperationName, OperationVersion, Category
 ```
 
-### Findings
+#### Findings
 
 - Multiple Microsoft Authenticator push notifications were generated.
 - Result Type **50074** ("Strong authentication is required") appeared repeatedly.
@@ -58,12 +61,11 @@ SigninLogs
 
 The repeated MFA prompts strongly indicated an **MFA fatigue attack**, a technique where attackers continuously send push notifications until the victim eventually approves one.
 
-<img width="1672" height="338" alt="image" src="https://github.com/user-attachments/assets/d131965e-fc90-4061-bc83-60d7232e1d30" />
-
+<img width="1672" height="338" alt="Screenshot: Investigated Sign-in Activity" src="https://github.com/user-attachments/assets/d131965e-fc90-4061-bc83-60d7232e1d30" />
 
 ---
 
-## 2. Identified the Attacker's IP Address
+### 2. Identified the Attacker's IP Address
 
 The user's successful sign-ins were reviewed to compare normal authentication activity against the suspicious login.
 
@@ -78,7 +80,7 @@ SigninLogs
 | order by TimeGenerated asc
 ```
 
-### Findings
+#### Findings
 
 Two successful sign-in locations were identified.
 
@@ -96,12 +98,11 @@ Two successful sign-in locations were identified.
 
 The successful authentication from **205.147.16.190** occurred immediately after the repeated MFA prompts, confirming the attacker's point of entry.
 
-<img width="1073" height="613" alt="image" src="https://github.com/user-attachments/assets/50fe6373-d0ca-4cdb-9ea6-22030b69e48e" />
-
+<img width="1073" height="613" alt="Screenshot: Identified the Attacker's IP Address" src="https://github.com/user-attachments/assets/50fe6373-d0ca-4cdb-9ea6-22030b69e48e" />
 
 ---
 
-## 3. Reviewed Authentication Attempts from the Suspicious IP
+### 3. Reviewed Authentication Attempts from the Suspicious IP
 
 To better understand the attack timeline, all authentication attempts originating from the suspicious IP address were reviewed.
 
@@ -115,16 +116,15 @@ SigninLogs
 | order by TimeGenerated asc
 ```
 
-### Findings
+#### Findings
 
 The logs showed multiple authentication attempts from the same external IP before a successful login was achieved. This activity aligned with the repeated MFA notifications observed during the initial investigation.
 
-<img width="1355" height="632" alt="image" src="https://github.com/user-attachments/assets/26c6b73b-c8ce-4dbc-8db2-938095a08671" />
-
+<img width="1355" height="632" alt="Screenshot: Reviewed Authentication Attempts from the Suspicious IP" src="https://github.com/user-attachments/assets/26c6b73b-c8ce-4dbc-8db2-938095a08671" />
 
 ---
 
-## 4. Investigated Post-Authentication Activity
+### 4. Investigated Post-Authentication Activity
 
 Once the attacker gained access, CloudAppEvents were reviewed to identify the first actions performed within the Microsoft 365 environment.
 
@@ -138,18 +138,17 @@ CloudAppEvents
 | order by TimeGenerated asc
 ```
 
-### Findings
+#### Findings
 
 The first activity performed after authentication was the creation of new Outlook inbox rules.
 
 This behavior is commonly associated with Business Email Compromise attacks because it allows attackers to maintain visibility into sensitive communications while reducing the likelihood of detection.
 
-<img width="1082" height="382" alt="image" src="https://github.com/user-attachments/assets/73fdb678-f883-42c0-be5d-062eeac0cd9d" />
-
+<img width="1082" height="382" alt="Screenshot: Investigated Post-Authentication Activity" src="https://github.com/user-attachments/assets/73fdb678-f883-42c0-be5d-062eeac0cd9d" />
 
 ---
 
-## 5. Investigated Outlook Inbox Rules
+### 5. Investigated Outlook Inbox Rules
 
 The inbox rule parameters were examined to determine their purpose and identify any persistence mechanisms.
 
@@ -162,11 +161,11 @@ CloudAppEvents
 | project TimeGenerated, AccountDisplayName, RawEventData
 ```
 
-### Findings
+#### Findings
 
 Two malicious inbox rules were identified.
 
-### Rule One
+#### Rule One
 
 The attacker configured an inbox rule that automatically forwarded emails containing financial keywords including:
 
@@ -178,12 +177,12 @@ The attacker configured an inbox rule that automatically forwarded emails contai
 Forwarded emails were sent to:
 
 ```
-insights@duck.com
+insights[at]duck[.]com
 ```
 
 The rule was also configured with **StopProcessingRules = True**, preventing additional inbox rules from processing those messages.
 
-### Rule Two
+#### Rule Two
 
 A second inbox rule was created with the name:
 
@@ -203,12 +202,11 @@ The rule also used **StopProcessingRules = True** to ensure the messages were re
 
 Together, these rules enabled the attacker to monitor financial conversations while hiding security notifications that might have alerted the victim to the compromise.
 
-<img width="712" height="591" alt="image" src="https://github.com/user-attachments/assets/43c6abec-0136-4d19-96ba-680e25b1fa7a" />
-
+<img width="712" height="591" alt="Screenshot: Rule Two" src="https://github.com/user-attachments/assets/43c6abec-0136-4d19-96ba-680e25b1fa7a" />
 
 ---
 
-## 6. Investigated Business Email Compromise Activity
+### 6. Investigated Business Email Compromise Activity
 
 EmailEvents were reviewed to determine whether fraudulent emails had already been sent from the compromised mailbox.
 
@@ -223,7 +221,7 @@ EmailEvents
 | order by TimeGenerated asc
 ```
 
-### Findings
+#### Findings
 
 A fraudulent internal email was identified.
 
@@ -253,13 +251,11 @@ RE: Invoice #INV-2026-0892 - Updated Banking Details
 
 The attacker attempted to redirect invoice payments by impersonating the compromised employee and sending fraudulent banking information to another member of the organization.
 
-<img width="863" height="305" alt="image" src="https://github.com/user-attachments/assets/77a4688b-24a9-4994-9c4b-cda9f12426eb" />
-
-
+<img width="863" height="305" alt="Screenshot: Investigated Business Email Compromise Activity" src="https://github.com/user-attachments/assets/77a4688b-24a9-4994-9c4b-cda9f12426eb" />
 
 ---
 
-## 7. Investigated Additional Cloud Resource Access
+### 7. Investigated Additional Cloud Resource Access
 
 The investigation expanded beyond Outlook to determine whether the attacker accessed other Microsoft 365 services after compromising the account.
 
@@ -274,7 +270,7 @@ SigninLogs
 | order by AppDisplayName asc
 ```
 
-### Findings
+#### Findings
 
 Following mailbox access, the attacker interacted with files stored within Microsoft OneDrive for Business.
 
@@ -285,16 +281,26 @@ Additional review of Azure AD Sign-in Logs identified successful authentication 
 
 The investigation confirmed the attacker expanded their activity beyond Outlook and accessed cloud storage resources associated with the compromised account.
 
-<img width="883" height="555" alt="image" src="https://github.com/user-attachments/assets/ce4fac48-a1c8-4707-ad9d-ce020e3c29aa" />
-
+<img width="883" height="555" alt="Screenshot: Investigated Additional Cloud Resource Access" src="https://github.com/user-attachments/assets/ce4fac48-a1c8-4707-ad9d-ce020e3c29aa" />
 
 ---
 
-## 8. Correlated the Attacker's Session
+### 8. Correlated the Attacker's Session
 
 To verify that all observed malicious activity belonged to the same authenticated session, Azure AD Sign-in Logs were correlated with CloudAppEvents using the Azure AD Session ID.
 
 The Session ID observed in the successful authentication matched the AADSessionId recorded within the Outlook inbox rule creation events.
+
+The original query and its result aren't on this page. This query was written afterwards and hasn't been run on the lab's data, but it is how the match can be checked:
+
+```kusto
+let session = "<Session ID of the successful sign-in>";
+CloudAppEvents
+| where TimeGenerated between (datetime(2026-02-25 21:00:00) .. datetime(2026-02-25 23:00:00))
+| where tostring(RawEventData.AppAccessContext.AADSessionId) == session
+| project TimeGenerated, AccountDisplayName, ActionType, ObjectName
+| order by TimeGenerated asc
+```
 
 **Session ID**
 
@@ -302,21 +308,13 @@ The Session ID observed in the successful authentication matched the AADSessionI
 00225cfa-a0ff-fb46-a079-5d152fcdf72a
 ```
 
-This correlation confirmed the following actions were performed during the same authenticated session:
+The match links the successful sign-in to both inbox rules. The invoice email, OneDrive access and SharePoint access came from the same IP address.
 
-- Successful Azure AD sign-in
-- Inbox forwarding rule creation
-- Inbox hiding rule creation
-- Business Email Compromise activity
-- OneDrive access
-- SharePoint access
-
-This provided high confidence that all malicious activity originated from the same threat actor session.
-
+Together, this points to one attacker behind all of the activity.
 
 ---
 
-## 9. Reviewed Conditional Access Policies
+### 9. Reviewed Conditional Access Policies
 
 The successful authentication event was reviewed to determine whether Microsoft Entra Conditional Access policies evaluated or blocked the attack.
 
@@ -330,7 +328,7 @@ SigninLogs
 | project TimeGenerated, AppDisplayName, ConditionalAccessStatus
 ```
 
-### Findings
+#### Findings
 
 The successful authentication returned the following result:
 
@@ -340,12 +338,11 @@ ConditionalAccessStatus = notApplied
 
 No Conditional Access policy was evaluated during the successful authentication. This allowed the attacker to authenticate successfully after the victim approved the MFA request.
 
-<img width="797" height="512" alt="image" src="https://github.com/user-attachments/assets/83d14198-0978-41e0-8db2-407ca0d32955" />
-
+<img width="797" height="512" alt="Screenshot: Reviewed Conditional Access Policies" src="https://github.com/user-attachments/assets/83d14198-0978-41e0-8db2-407ca0d32955" />
 
 ---
 
-# Chronological Event Timeline
+## Chronological Event Timeline
 
 ### Step 1 – Initial MFA Fatigue Attack
 
@@ -387,7 +384,7 @@ These rules ensured the attacker could continue monitoring sensitive communicati
 
 After establishing persistence, the attacker sent a fraudulent invoice email from the compromised mailbox to another employee.
 
-The email requested updated banking information, indicating an attempted Business Email Compromise (BEC).
+The email gave new banking details for an invoice, indicating an attempted Business Email Compromise (BEC).
 
 ---
 
@@ -397,31 +394,35 @@ The attacker subsequently accessed Microsoft OneDrive for Business and SharePoin
 
 ---
 
-# MITRE ATT&CK Mapping
+## MITRE ATT&CK Mapping
 
 | Technique | Description |
 |------------|-------------|
 | T1621 | Multi-Factor Authentication Request Generation |
-| T1564.008 | Hide Artifacts: Email Hiding Rules |
+| T1078.004 | Valid Accounts: Cloud Accounts (sign-in after the approved prompt) |
+| T1114.003 | Email Collection: Email Forwarding Rule (rule one) |
+| T1564.008 | Hide Artifacts: Email Hiding Rules (rule two) |
+| T1534 | Internal Spearphishing (the invoice email to a colleague) |
+| T1213.002 | Data from Information Repositories: SharePoint (access seen, no download shown) |
 
 ---
 
-# Indicators of Compromise (IOCs)
+## Indicators of Compromise (IOCs)
 
 | Indicator | Value |
 |------------|-------|
 | Compromised User | m.smith@lognpacific.org |
 | Attacker IP | 205.147.16.190 |
 | Legitimate User IP | 172.175.65.103 |
-| External Forwarding Address | insights@duck.com |
+| External Forwarding Address | insights[at]duck[.]com |
 | Fraud Recipient | j.reynolds@lognpacific.org |
 | Session ID | 00225cfa-a0ff-fb46-a079-5d152fcdf72a |
 
 ---
 
-# Threat Attribution
+## Comparison With a Known Group
 
-The tactics, techniques, and procedures observed during the investigation closely aligned with publicly documented activity associated with **Scattered Spider**.
+Some of the techniques in this exercise are also publicly linked to a group called **Scattered Spider**. That is a likeness, not evidence of who was behind it.
 
 Observed behaviors included:
 
@@ -429,13 +430,12 @@ Observed behaviors included:
 - Business Email Compromise
 - Outlook inbox rule persistence
 - Cloud identity abuse
-- Credential theft through infostealer logs
 
-While attribution cannot be made with certainty based solely on these artifacts, the techniques observed are consistent with known Scattered Spider tradecraft.
+Many other groups use the same techniques, so this exercise names nobody.
 
 ---
 
-# Implications
+## Implications
 
 The attacker successfully compromised a Microsoft 365 account through an MFA fatigue attack, bypassing multi-factor authentication by convincing the victim to approve a malicious sign-in request.
 
@@ -447,17 +447,17 @@ The investigation also determined that no Conditional Access policies were appli
 
 ---
 
-# Summary
+## Summary
 
 This investigation confirmed a successful Business Email Compromise originating from an MFA fatigue attack against a Microsoft 365 user.
 
-Using Microsoft Sentinel, Azure AD Sign-in Logs, CloudAppEvents, and EmailEvents, the complete attack lifecycle was reconstructed. The investigation identified the initial authentication attempts, confirmed the attacker's source IP address, documented malicious Outlook inbox rules, identified the fraudulent invoice email, verified access to OneDrive and SharePoint, and correlated all malicious activity using the Azure AD Session ID.
+Using Microsoft Sentinel, Azure AD Sign-in Logs, CloudAppEvents, and EmailEvents, the complete attack lifecycle was reconstructed. The investigation identified the initial authentication attempts, confirmed the attacker's source IP address, documented malicious Outlook inbox rules, identified the fraudulent invoice email, verified access to OneDrive and SharePoint, and correlated the sign-in with the inbox rules using the Azure AD Session ID.
 
 The investigation concluded that the attacker established persistence, attempted financial fraud, and expanded access into cloud storage services after compromising the victim's account.
 
 ---
 
-# Response Taken
+## Recommended Response
 
 The following containment actions were recommended:
 
@@ -469,5 +469,3 @@ The following containment actions were recommended:
 - Review OneDrive and SharePoint activity for unauthorized access.
 - Investigate additional persistence mechanisms.
 - Review and strengthen Conditional Access policies to mitigate future MFA fatigue attacks.
-
----

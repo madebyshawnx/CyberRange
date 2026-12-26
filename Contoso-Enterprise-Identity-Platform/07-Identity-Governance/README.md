@@ -1,7 +1,8 @@
 # Identity Governance
 
+By Shawn Thomas · [Platform overview](../readme.md) · [Previous](../06-Privileged-Identity-Management/README.md) · [Next](../08-Enterprise-Applications/README.md)
 
-## Contoso Identity & Access Management Standard
+**Contoso Identity & Access Management Standard**
 
 ## Purpose
 
@@ -54,6 +55,7 @@ Access must be assigned through approved security groups rather than direct user
 
 Standard access model:
 
+```text
 User
 ↓
 Department / Job Role
@@ -63,6 +65,7 @@ Security Group
 Required Permissions
 ↓
 Enterprise Resource
+```
 
 Department membership determines baseline access.
 
