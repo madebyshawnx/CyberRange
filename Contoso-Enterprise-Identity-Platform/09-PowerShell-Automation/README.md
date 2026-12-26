@@ -146,7 +146,7 @@ The final reconciliation run processed all 10 employee identities after mover an
 
 The final audit state demonstrates successful access validation, manager reconciliation, completed offboarding, and convergence to the HR-defined desired state.
 
-<img width="757" height="861" alt="Screenshot: Execution Evidence" src="https://github.com/user-attachments/assets/8a5adf7e-ac23-456c-be9e-a74152df5937" />
+<img width="757" height="861" alt="The identity script's log file and its PowerShell output" src="https://github.com/user-attachments/assets/8a5adf7e-ac23-456c-be9e-a74152df5937" />
 
 The final state confirms that Active Directory converged to the HR-defined desired state with no unnecessary access changes.
 

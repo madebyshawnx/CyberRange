@@ -4,11 +4,11 @@ By Shawn Thomas · [Platform overview](../readme.md) · [Previous](../03-Hybrid-
 
 ## Overview
 
-This project implements group-based Azure Role-Based Access Control (RBAC) for the ACHATECH enterprise environment.
+This project implements group-based Azure Role-Based Access Control (RBAC) for the Contoso enterprise environment.
 
 The objective was to extend the hybrid identity architecture established with Microsoft Entra Connect Sync into Azure resource authorization.
 
-Rather than creating separate cloud identities, existing users synchronized from the on-premises `achatech.local` Active Directory environment are used for Azure access.
+Rather than creating separate cloud identities, existing users synchronized from the on-premises `contoso.local` Active Directory environment are used for Azure access.
 
 Terraform is used to manage Azure resource groups, Microsoft Entra security groups, group membership, and Azure RBAC role assignments.
 
@@ -37,11 +37,11 @@ Example:
 ```text
 Chris Walker
         ↓
-ACHATECH-VM-Admins
+CONTOSO-VM-Admins
         ↓
 Virtual Machine Contributor
         ↓
-ACHATECH-Production
+CONTOSO-Production
 ```
 
 This architecture separates identity management from authorization and allows permissions to be assigned through security groups rather than directly to individual users.
@@ -50,21 +50,21 @@ This architecture separates identity management from authorization and allows pe
 
 ## Hybrid Identity Integration
 
-Chris Walker was originally created in the on-premises `achatech.local` Active Directory environment and synchronized into Microsoft Entra ID using Microsoft Entra Connect Sync.
+Chris Walker was originally created in the on-premises `contoso.local` Active Directory environment and synchronized into Microsoft Entra ID using Microsoft Entra Connect Sync.
 
 The synchronized identity was verified in Microsoft Entra ID.
 
 Key attributes included:
 
 - On-premises sync enabled: `Yes`
-- On-premises domain: `achatech.local`
+- On-premises domain: `contoso.local`
 - On-premises account: `Chris.w`
 - Microsoft Entra UPN: `Chris.w@yourtenant.onmicrosoft.com` (tenant name replaced)
-- Distinguished Name: `CN=Chris Walker,OU=Sales,DC=achatech,DC=local`
+- Distinguished Name: `CN=Chris Walker,OU=Sales,DC=contoso,DC=local`
 
 ### Evidence — Hybrid Identity
 
-<img width="570" height="293" alt="Screenshot: Hybrid Identity" src="https://github.com/user-attachments/assets/a99bb8fd-dc0e-437e-aee3-7451a4e78476" />
+<img width="570" alt="On-premises properties of Chris Walker in Entra ID, synced from Active Directory" src="pictures/01.png" />
 
 This confirms that Azure authorization is being applied to an identity originating from the on-premises Active Directory environment rather than to a duplicate cloud-created account.
 
@@ -92,11 +92,11 @@ Microsoft Entra security groups are used as the authorization layer between user
 
 The RBAC groups include:
 
-- `ACHATECH-VM-Admins`
-- `ACHATECH-Network-Admins`
-- `ACHATECH-Storage-Admins`
-- `ACHATECH-Readers`
-- `ACHATECH-Security-Readers`
+- `CONTOSO-VM-Admins`
+- `CONTOSO-Network-Admins`
+- `CONTOSO-Storage-Admins`
+- `CONTOSO-Readers`
+- `CONTOSO-Security-Readers`
 
 Example Terraform configuration:
 
@@ -114,7 +114,7 @@ locals {
 resource "azuread_group" "rbac" {
   for_each = toset(local.rbac_groups)
 
-  display_name     = "ACHATECH-${each.value}"
+  display_name     = "CONTOSO-${each.value}"
   security_enabled = true
 }
 ```
@@ -123,7 +123,7 @@ resource "azuread_group" "rbac" {
 
 ## Hybrid User Group Assignment
 
-Chris Walker was assigned to the `ACHATECH-VM-Admins` security group using Terraform.
+Chris Walker was assigned to the `CONTOSO-VM-Admins` security group using Terraform.
 
 ```hcl
 resource "azuread_group_member" "chris_vm_admin" {
@@ -136,9 +136,9 @@ Terraform therefore manages the authorization relationship while Microsoft Entra
 
 ### Evidence — Security Group Membership
 
-<img width="900" height="597" alt="Screenshot: Security Group Membership" src="https://github.com/user-attachments/assets/da48ea41-8aad-4bbc-9e82-2b371dcb8e8a" />
+<img width="900" alt="Chris Walker's role assignment, received through the VM admins group" src="pictures/02.png" />
 
-The Microsoft Entra admin center confirms that Chris Walker is a direct member of `ACHATECH-VM-Admins`.
+The Microsoft Entra admin center confirms that Chris Walker is a direct member of `CONTOSO-VM-Admins`.
 
 ---
 
@@ -146,11 +146,11 @@ The Microsoft Entra admin center confirms that Chris Walker is a direct member o
 
 Terraform manages multiple Azure resource groups representing different enterprise environments:
 
-- `ACHATECH-Production`
-- `ACHATECH-Development`
-- `ACHATECH-Testing`
-- `ACHATECH-Security`
-- `ACHATECH-SharedServices`
+- `CONTOSO-Production`
+- `CONTOSO-Development`
+- `CONTOSO-Testing`
+- `CONTOSO-Security`
+- `CONTOSO-SharedServices`
 
 Resource groups provide scopes at which Azure RBAC permissions can be assigned.
 
@@ -158,13 +158,13 @@ Resource groups provide scopes at which Azure RBAC permissions can be assigned.
 
 ## Azure RBAC Assignment
 
-The `ACHATECH-VM-Admins` group is assigned the built-in Azure role:
+The `CONTOSO-VM-Admins` group is assigned the built-in Azure role:
 
 **Virtual Machine Contributor**
 
 The assignment is scoped to:
 
-**ACHATECH-Production**
+**CONTOSO-Production**
 
 Terraform configuration:
 
@@ -178,15 +178,15 @@ resource "azurerm_role_assignment" "vm_admins" {
 }
 ```
 
-This means members of `ACHATECH-VM-Admins` receive VM management permissions within the Production resource group through group membership.
+This means members of `CONTOSO-VM-Admins` receive VM management permissions within the Production resource group through group membership.
 
 ### Evidence — Azure RBAC Assignment
 
-<img width="621" height="607" alt="Screenshot: Azure RBAC Assignment" src="https://github.com/user-attachments/assets/27eb8e77-0d82-4eb8-a9dc-c9e7ec33ecbc" />
+<img width="621" alt="Resource group Access control (IAM), role assignments" src="pictures/03.png" />
 
 The Azure IAM configuration confirms:
 
-`ACHATECH-VM-Admins` → `Virtual Machine Contributor` → `ACHATECH-Production`
+`CONTOSO-VM-Admins` → `Virtual Machine Contributor` → `CONTOSO-Production`
 
 ---
 
@@ -200,12 +200,12 @@ Azure confirmed:
 
 - User: `Chris Walker`
 - Role: `Virtual Machine Contributor`
-- Scope: `ACHATECH-Production`
-- Group assignment: `ACHATECH-VM-Admins`
+- Scope: `CONTOSO-Production`
+- Group assignment: `CONTOSO-VM-Admins`
 
 ### Evidence — Effective Access
 
-<img width="900" height="590" alt="Screenshot: Effective Access" src="https://github.com/user-attachments/assets/557f232e-166f-4c5f-9ebc-034cdf5adfa4" />
+<img width="900" alt="Azure portal: Chris Walker role assignments" src="pictures/04.png" />
 
 This validates the complete authorization chain:
 
@@ -216,11 +216,11 @@ Microsoft Entra Connect
         ↓
 Chris Walker
         ↓
-ACHATECH-VM-Admins
+CONTOSO-VM-Admins
         ↓
 Virtual Machine Contributor
         ↓
-ACHATECH-Production
+CONTOSO-Production
 ```
 
 ---
@@ -229,7 +229,7 @@ ACHATECH-Production
 
 A second synchronized user, Sarah Johnson, was used as a negative control.
 
-Sarah was not assigned to the `ACHATECH-VM-Admins` group.
+Sarah was not assigned to the `CONTOSO-VM-Admins` group.
 
 Azure IAM Check Access returned:
 
@@ -237,9 +237,9 @@ Azure IAM Check Access returned:
 Role assignments: 0
 ```
 
-for Sarah at the `ACHATECH-Production` scope.
+for Sarah at the `CONTOSO-Production` scope.
 
-<img width="961" height="437" alt="Screenshot: Least-Privilege Validation" src="https://github.com/user-attachments/assets/beb5f823-728f-4941-8350-9c16622a6878" />
+<img width="961" alt="Azure portal: Sarah Johnson has 0 role assignments" src="pictures/05.png" />
 
 This demonstrates that synchronization into Microsoft Entra ID does not automatically provide access to Azure resources.
 
@@ -274,7 +274,7 @@ The plan showed:
 Plan: 1 to add, 0 to change, 0 to destroy.
 ```
 
-The only new resource was Chris Walker's membership in the `ACHATECH-VM-Admins` group.
+The only new resource was Chris Walker's membership in the `CONTOSO-VM-Admins` group.
 
 This ensured that the existing identity infrastructure and RBAC assignments would not be unintentionally modified or destroyed.
 
@@ -310,7 +310,7 @@ Effective permissions were independently verified through Azure IAM rather than 
 
 ## Outcome
 
-The project successfully extended the ACHATECH hybrid identity environment into Azure authorization.
+The project successfully extended the Contoso hybrid identity environment into Azure authorization.
 
 An on-premises Active Directory user was synchronized to Microsoft Entra ID, referenced by Terraform, assigned to an RBAC security group, and granted scoped Azure permissions through group-based role assignment.
 

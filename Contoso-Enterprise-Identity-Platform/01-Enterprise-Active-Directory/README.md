@@ -26,7 +26,7 @@ The primary objectives of this project were to:
 
 ## Enterprise Active Directory Architecture
 
-<img width="1536" height="1024" alt="Screenshot: Enterprise Active Directory Architecture" src="https://github.com/user-attachments/assets/fc0f4cb2-6822-4ec0-ad14-48b4ce4c0a75" />
+<img width="1344" alt="Diagram: Active Directory architecture" src="pictures/01.png" />
 
 ---
 
@@ -42,7 +42,7 @@ The primary objectives of this project were to:
 ### Domain
 
 ```text
-ACHATECH.LOCAL (contoso)
+CONTOSO.LOCAL
 ```
 
 ---
@@ -61,7 +61,7 @@ Example organizational units include:
 - Workstations
 - Identity Management
 
-<img width="960" height="597" alt="Screenshot: Organizational Unit Structure" src="https://github.com/user-attachments/assets/332d43af-8833-4dfe-8059-7532735f5621" />
+<img width="960" alt="Active Directory Users and Computers list of OUs and containers" src="pictures/02.png" />
 
 ---
 
@@ -77,7 +77,7 @@ Administrative tasks included:
 - Assigning department security groups
 - Delegating permissions
 
-<img width="730" height="587" alt="Screenshot: User & Security Group Administration" src="https://github.com/user-attachments/assets/5c04ee8b-fa19-4fad-9c6b-15f6a0d2f3a9" />
+<img width="730" alt="Active Directory Users and Computers Groups OU with the GG_ security groups" src="pictures/03.png" />
 
 ---
 
@@ -92,7 +92,7 @@ Examples include:
 - Security settings 
 - Administrative restrictions (added after this screenshot was taken)
 
-<img width="854" height="630" alt="Screenshot: Group Policy Management" src="https://github.com/user-attachments/assets/0a92ee17-19c4-4b39-858c-24e870cc4dc8" />
+<img width="854" alt="Group Policy Management, Default Domain Policy links; dept drive mapping circled" src="pictures/04.png" />
 
 ---
 
@@ -107,7 +107,7 @@ Configured components include:
 - Domain controller records
 - Service (SRV) records
 
-<img width="956" height="676" alt="Screenshot: DNS Configuration" src="https://github.com/user-attachments/assets/811f2828-d370-4a99-abad-d8cb663cc68e" />
+<img width="956" alt="DNS Manager, records of the forward zone" src="pictures/05.png" />
 
 ---
 
@@ -117,7 +117,7 @@ A Windows client was joined to the Active Directory domain to validate authentic
 
 The domain-joined workstation receives authentication, Group Policy, and access permissions from the domain controller.
 
-<img width="949" height="416" alt="Screenshot: Domain-Joined Client" src="https://github.com/user-attachments/assets/64ab7024-40e8-4791-8c86-7ec1c9e5393e" />
+<img width="949" alt="Settings > About on Sales_PC01, full device name" src="pictures/06.png" />
 
 ---
 

@@ -4,4 +4,4 @@ By Shawn Thomas · [Platform overview](../readme.md) · [Previous](../09-PowerSh
 
 **Coming soon.** This module will cover detecting, investigating and responding to endpoint threats in the same lab environment.
 
-A separate Defender exercise is already here: [Enterprise Endpoint Compromise Investigation](../../Enterprise-Endpoint-Compromise-Investigation-and-Attack-Reconstruction/README.md).
+A separate Defender exercise is already here: [Enterprise Endpoint Compromise Investigation](../../Endpoint-Compromise-Investigation/README.md).

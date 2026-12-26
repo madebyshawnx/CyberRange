@@ -6,7 +6,7 @@ This project documents the deployment, administration, and troubleshooting of an
 
 The lab was designed to simulate a small corporate environment and demonstrate the technologies and workflows commonly used by Help Desk, System Administration, IAM, SOC, and Cybersecurity professionals.
 
-<img width="518" height="456" alt="Overview picture of the Active Directory lab" src="https://github.com/user-attachments/assets/4550cff1-1ff3-40e4-826a-7b385d02b75f" />
+<img width="518" height="456" alt="VirtualBox Manager with the DC01 and Sales_PC01 virtual machines" src="https://github.com/user-attachments/assets/4550cff1-1ff3-40e4-826a-7b385d02b75f" />
 
 ---
 
@@ -20,7 +20,7 @@ The lab was designed to simulate a small corporate environment and demonstrate t
 - Group Policy
 - SMB File Shares
 ### Domain
-- Domain Name: achatech.local
+- Domain Name: contoso.local
 - Domain Controller: DC01
 - Workstation: SALES-PC01
 ### Technologies Used
@@ -67,9 +67,9 @@ Created and organized the following OUs:
 
 This structure was used to logically separate users, computers, and administrative functions.
 
-<img width="518" height="488" alt="Screenshot: Organizational Units (OUs)" src="https://github.com/user-attachments/assets/b2b51988-498b-4abc-b55a-177ab0ec16c9" />
+<img width="518" alt="Active Directory Users and Computers: OUs of the domain" src="pictures/01.png" />
 
-<img width="334" height="349" alt="Screenshot: Organizational Units (OUs), picture 2" src="https://github.com/user-attachments/assets/1ae62447-35b7-4ddc-a554-31850e205462" />
+<img width="334" alt="Active Directory Users and Computers tree with the Finance, HR, IT and Sales OUs circled" src="pictures/02.png" />
 
 ---
 
@@ -84,7 +84,7 @@ Examples:
 - Mike Davis
 - Chris Walker
 
-<img width="511" height="354" alt="Screenshot: User Administration" src="https://github.com/user-attachments/assets/494d3f30-f4f9-4228-8d4d-df60838805f9" />
+<img width="511" alt="Active Directory Users and Computers Sales OU with Chris Walker, Mike Davis and Sales_Users" src="pictures/03.png" />
 
 ### Security Groups
 
@@ -94,7 +94,7 @@ Created department-based security groups including:
 - HR_Users
 - IT_Admins
 
-<img width="515" height="451" alt="Screenshot: User Administration, picture 2" src="https://github.com/user-attachments/assets/6b2eee63-95b1-4466-bb8d-02f35e0ab5c7" />
+<img width="515" alt="Sales_Users group properties, Members tab" src="pictures/04.png" />
 
 ### Role-Based Access Control (RBAC)
 
@@ -119,7 +119,7 @@ Verified:
 - Internal domain name resolution
 - Workstation communication with domain services
 
-<img width="517" height="361" alt="Screenshot: DNS Configuration" src="https://github.com/user-attachments/assets/312b71f1-ff59-4559-ad13-8ef70e3e8acb" />
+<img width="517" alt="DNS Manager forward lookup zones over Server Manager" src="pictures/05.png" />
 
 Demonstrated the critical dependency between Active Directory and DNS.
 
@@ -127,7 +127,7 @@ Demonstrated the critical dependency between Active Directory and DNS.
 
 Configured a Windows 10 Pro workstation and joined it to the domain.
 
-<img width="517" height="461" alt="Screenshot: Enterprise Workstation Deployment" src="https://github.com/user-attachments/assets/47b1a6e8-0bc6-438f-a934-a2e9e08e5f54" />
+<img width="517" alt="Windows 10 UAC prompt on Sales_PC01 after domain join" src="pictures/06.png" />
 
 Validated:
 
@@ -140,7 +140,7 @@ Validated:
 
 ### SMB Shares
 
-<img width="519" height="346" alt="Screenshot: SMB Shares" src="https://github.com/user-attachments/assets/2f1bc48a-9f49-4b14-a403-9e8d365d5b73" />
+<img width="519" alt="File Explorer Quick access with the CompanyShares folder circled" src="pictures/07.png" />
 
 Created department-based file shares for:
 
@@ -151,7 +151,7 @@ Created department-based file shares for:
 
 ### NTFS Permissions
 
-<img width="521" height="436" alt="Screenshot: NTFS Permissions" src="https://github.com/user-attachments/assets/816c0def-b62e-4e55-9e50-ba6a5054fdca" />
+<img width="521" alt="Sales folder properties, Security tab, Sales_Users permissions" src="pictures/08.png" />
 
 Configured Read, Write, Modify and Full Control permissions using Active Directory security groups.
 
@@ -163,13 +163,13 @@ Validated how SMB Share permissions and NTFS permissions combine to determine a 
 
 ## Group Policy Administration
 
-<img width="518" height="394" alt="Screenshot: Group Policy Administration" src="https://github.com/user-attachments/assets/5e279620-df3c-4ecd-bc51-c428c2637ab8" />
+<img width="518" alt="Group Policy Management, Default Domain Policy" src="pictures/09.png" />
 
 Implemented centralized policy management using Group Policy.
 
 ### Password Policy
 
-<img width="520" height="196" alt="Screenshot: Password Policy" src="https://github.com/user-attachments/assets/74832658-44d4-4b9b-9584-eba04adc10df" />
+<img width="520" alt="Group Policy Management Editor, Password Policy" src="pictures/10.png" />
 
 Configured:
 
@@ -179,7 +179,7 @@ Configured:
 
 ### Account Lockout Policy
 
-<img width="517" height="179" alt="Screenshot: Account Lockout Policy" src="https://github.com/user-attachments/assets/22a20a15-4ed3-436d-8d09-fddee9aa0ad0" />
+<img width="517" alt="Group Policy Management Editor, Account Lockout Policy" src="pictures/11.png" />
 
 Configured:
 
@@ -191,21 +191,21 @@ Configured:
 
 Created a Group Policy Object that automatically maps drive S: to `\\DC01\Sales` for Sales department users.
 
-<img width="522" height="441" alt="Screenshot: Drive Mapping" src="https://github.com/user-attachments/assets/dcf839fb-276f-4d09-8f84-3c3b071f02a3" />
+<img width="522" alt="Group Policy Management, Sales Drive Mapping GPO" src="pictures/12.png" />
 
-<img width="518" height="487" alt="Screenshot: Drive Mapping, picture 2" src="https://github.com/user-attachments/assets/4b95548e-89b7-433b-be7f-1b624e47d5fc" />
+<img width="518" height="487" alt="Sales_PC01 This PC with the mapped Sales Share (S:)" src="https://github.com/user-attachments/assets/4b95548e-89b7-433b-be7f-1b624e47d5fc" />
 
 ## Authentication and Security Monitoring
 
 ### Event Viewer Analysis
 
-<img width="519" height="484" alt="Screenshot: Event Viewer Analysis" src="https://github.com/user-attachments/assets/a5c9393c-b6ff-44a7-94d6-6d2d2ac2a5a7" />
+<img width="519" alt="Event Viewer Security log on DC01, event 4634" src="pictures/13.png" />
 
 Investigated Windows Security logs and authentication events.
 
 ### Kerberos Authentication
 
-<img width="517" height="483" alt="Screenshot: Kerberos Authentication" src="https://github.com/user-attachments/assets/96ff9357-734e-4d94-a941-0529e7c076b4" />
+<img width="517" alt="Event 4771 Kerberos pre-authentication failed for Mike.D" src="pictures/14.png" />
 
 Analyzed Event ID 4771:
 
@@ -232,7 +232,7 @@ Reviewed:
 
 #### Investigation
 
-<img width="519" height="389" alt="Investigation step" src="https://github.com/user-attachments/assets/e4082103-54c2-4fcc-b731-9cb0cd7349b6" />
+<img width="519" alt="Command prompt: ping works, nslookup and gpupdate fail" src="pictures/15.png" />
 
 Observed:
 
@@ -264,7 +264,7 @@ Users reported the Sales mapped drive (S:) was missing.
 
 #### Investigation
 
-<img width="518" height="342" alt="Investigation step, picture 2" src="https://github.com/user-attachments/assets/5b848f1b-acfd-4f6b-af33-485d564a1e11" />
+<img width="518" alt="gpresult output for Mike Davis, Sales Drive Mapping not applied" src="pictures/16.png" />
 
 Checked:
 
@@ -285,7 +285,7 @@ Used `gpresult /r` to investigate Group Policy processing.
 
 #### Validation
 
-<img width="517" height="478" alt="Validation after the fix" src="https://github.com/user-attachments/assets/e3f5d0a3-e072-4bfc-8b0b-20035d5bb1b6" />
+<img width="517" height="478" alt="Sales_PC01 This PC with Sales Share (S:) back" src="https://github.com/user-attachments/assets/e3f5d0a3-e072-4bfc-8b0b-20035d5bb1b6" />
 
 - Confirmed automatic restoration of the mapped drive upon policy refresh.
 

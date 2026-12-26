@@ -1,4 +1,4 @@
-# Contoso Enterprise Identity Platform (ACHATECH)
+# Contoso Enterprise Identity Platform
 
 By Shawn Thomas · [All labs](../README.md)
 
@@ -32,7 +32,7 @@ The primary goals of this project are to:
 
 ## Architecture
 
-<img width="1536" height="1024" alt="Architecture diagram of the identity platform. The parts are explained in the 00-Architecture section" src="https://github.com/user-attachments/assets/906c4a62-f284-48bf-92d8-552811720f31" />
+<img width="1536" height="1024" alt="Diagram: identity platform in five layers" src="https://github.com/user-attachments/assets/906c4a62-f284-48bf-92d8-552811720f31" />
 
 ---
 

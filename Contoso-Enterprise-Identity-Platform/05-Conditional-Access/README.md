@@ -4,13 +4,13 @@ By Shawn Thomas · [Platform overview](../readme.md) · [Previous](../04-Azure-R
 
 ## Overview
 
-This project implements enterprise Conditional Access policies within the ACHATECH hybrid identity environment to strengthen authentication security and reduce identity-based attack risks.
+This project implements enterprise Conditional Access policies within the Contoso hybrid identity environment to strengthen authentication security and reduce identity-based attack risks.
 
 Following the successful deployment of Microsoft Entra ID, Hybrid Identity, and Azure Role-Based Access Control (RBAC), Conditional Access introduces policy-based authentication controls that evaluate users, devices, locations, and sign-in risk before granting access.
 
 The implementation follows Microsoft's Zero Trust identity principles by enforcing least privilege, strong authentication, and risk-based access policies.
 
-<img width="809" height="630" alt="Screenshot: Overview" src="https://github.com/user-attachments/assets/6338bdfe-efc0-4027-8dcc-6067d4475880" />
+<img width="809" alt="The seven Conditional Access policies, all in report-only mode" src="pictures/01.png" />
 
 ---
 
@@ -322,7 +322,7 @@ Emergency administrative access is preserved through the Break Glass account.
 
 ## Outcome
 
-The ACHATECH enterprise identity platform now has layered Conditional Access policies, tested in **report-only** mode. In this mode, Microsoft Entra records what each policy would have done, and blocks nobody. The policies protect accounts only after they are switched to **On**.
+The Contoso enterprise identity platform now has layered Conditional Access policies, tested in **report-only** mode. In this mode, Microsoft Entra records what each policy would have done, and blocks nobody. The policies protect accounts only after they are switched to **On**.
 
 Once they are on, sign-ins are evaluated using user identity, device trust, geographic location, administrative privilege, and Microsoft Identity Protection risk signals before access is granted.
 

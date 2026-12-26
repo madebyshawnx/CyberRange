@@ -33,11 +33,11 @@ Configured Microsoft Sentinel to ingest Azure Activity Logs by connecting the Az
 
 ### Step 1 – Deploy Microsoft Sentinel
 
-Microsoft Sentinel was deployed using the **ACHATECH-Sentinel-LAW** Log Analytics workspace, providing a centralized SIEM platform for collecting, analyzing, and investigating Azure security telemetry.
+Microsoft Sentinel was deployed using the **CONTOSO-Sentinel-LAW** Log Analytics workspace, providing a centralized SIEM platform for collecting, analyzing, and investigating Azure security telemetry.
 
 **Figure 1.** Microsoft Sentinel successfully deployed on the Log Analytics workspace.
 
-<img width="1541" height="791" alt="Microsoft Sentinel successfully deployed on the Log Analytics workspace." src="https://github.com/user-attachments/assets/89d3bbcd-5e73-4d3b-b997-1cfb91903294" />
+<img width="1532" alt="The Microsoft Sentinel data connectors page" src="pictures/01.png" />
 
 ---
 
@@ -47,13 +47,13 @@ The Azure Activity connector was configured within Microsoft Sentinel to collect
 
 **Figure 2.** Azure Activity connector connected to the Azure subscription.
 
-<img width="417" height="860" alt="Azure Activity connector connected to the Azure subscription." src="https://github.com/user-attachments/assets/4c94d8e0-cd1d-412e-8bf9-2708594b271e" />
+<img width="417" height="860" alt="Sentinel: Azure Activity connector, Connected" src="https://github.com/user-attachments/assets/4c94d8e0-cd1d-412e-8bf9-2708594b271e" />
 
 ---
 
 ### Step 3 – Configure Subscription Diagnostic Settings
 
-Subscription-level Diagnostic Settings were configured to forward Azure Activity Logs to the **ACHATECH-Sentinel-LAW** Log Analytics workspace.
+Subscription-level Diagnostic Settings were configured to forward Azure Activity Logs to the **CONTOSO-Sentinel-LAW** Log Analytics workspace.
 
 The following log categories were enabled:
 
@@ -68,7 +68,7 @@ The following log categories were enabled:
 
 **Figure 3.** Azure Activity diagnostic settings configured to forward subscription logs into Microsoft Sentinel.
 
-<img width="962" height="613" alt="Azure Activity diagnostic settings configured to forward subscription logs into Microsoft Sentinel." src="https://github.com/user-attachments/assets/124c0376-60d7-4499-9949-f6efc6c13951" />
+<img width="962" alt="Azure Diagnostic setting for the subscription activity log" src="pictures/02.png" />
 
 ---
 
@@ -78,7 +78,7 @@ Azure Policy was used to verify that the subscription met Microsoft's logging re
 
 **Figure 4.** Azure Policy confirming successful compliance after configuring Azure Activity logging.
 
-<img width="751" height="376" alt="Azure Policy confirming successful compliance after configuring Azure Activity logging." src="https://github.com/user-attachments/assets/0b99ed29-4f04-43b4-9117-2ef75f09e7b5" />
+<img width="751" alt="Azure Activity events in Microsoft Sentinel, with a policy evaluation event opened" src="pictures/03.png" />
 
 ---
 
@@ -95,7 +95,7 @@ The query returned Azure administrative events, confirming that Microsoft Sentin
 
 **Figure 5.** Azure Activity events successfully ingested into Microsoft Sentinel.
 
-<img width="1200" height="553" alt="Azure Activity events successfully ingested into Microsoft Sentinel" src="https://github.com/user-attachments/assets/597ecf5b-d608-457a-b295-d322194abc61" />
+<img width="1200" alt="Sign-in log events in Microsoft Sentinel" src="pictures/04.png" />
 
 ---
 

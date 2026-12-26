@@ -39,7 +39,7 @@ Designed and implemented Microsoft Entra Privileged Identity Management (PIM) to
 
 > **Figure 1. Privileged Identity Management Architecture**
 
-<img width="1536" height="1024" alt="Privileged Identity Management Architecture" src="https://github.com/user-attachments/assets/9cec1e27-b81c-4cfe-8989-f27549865295" />
+<img width="1536" height="1024" alt="Diagram: Privileged Identity Management architecture" src="https://github.com/user-attachments/assets/9cec1e27-b81c-4cfe-8989-f27549865295" />
 
 This architecture demonstrates Microsoft Entra Privileged Identity Management controlling privileged access through eligible role assignments. Administrators must authenticate with Azure MFA and provide justification before temporarily activating administrative privileges. Once the activation period expires, elevated permissions are automatically removed.
 
@@ -61,7 +61,7 @@ Eligible assignments allow administrators to activate privileged access only whe
 
 📷 **Figure 2. Eligible Role Assignment**
 
-<img width="1516" height="353" alt="Eligible Role Assignment" src="https://github.com/user-attachments/assets/6a1acc62-e579-40eb-a4f9-6116bb3865d8" />
+<img width="1516" height="353" alt="PIM My roles, eligible User Administrator" src="https://github.com/user-attachments/assets/6a1acc62-e579-40eb-a4f9-6116bb3865d8" />
 
 ---
 
@@ -79,7 +79,7 @@ This ensures privileged access is both verified and time-limited.
 
 📷 **Figure 3. Role Activation Policy**
 
-<img width="712" height="865" alt="Role Activation Policy" src="https://github.com/user-attachments/assets/011ac1b1-bec0-487f-88bf-e0bfe1c0932d" />
+<img width="712" height="865" alt="PIM Edit role setting - User Administrator, activation" src="https://github.com/user-attachments/assets/011ac1b1-bec0-487f-88bf-e0bfe1c0932d" />
 
 ---
 
@@ -98,7 +98,7 @@ This demonstrates Microsoft's Just-in-Time administration model.
 
 📷 **Figure 4. Role Activation Process**
 
-<img width="733" height="880" alt="Role Activation Process" src="https://github.com/user-attachments/assets/d29cc55b-974a-4a49-98fb-9324144e798b" />
+<img width="733" alt="PIM Activate - User Administrator panel" src="pictures/01.png" />
 
 ---
 
@@ -116,7 +116,7 @@ Unlike permanent administrators, elevated permissions are automatically revoked 
 
 📷 **Figure 5. Active Privileged Role**
 
-<img width="1552" height="284" alt="Active Privileged Role" src="https://github.com/user-attachments/assets/57ddcffb-092c-4cae-a246-b33a3f2c4c51" />
+<img width="1552" height="284" alt="PIM My roles, active assignments" src="https://github.com/user-attachments/assets/57ddcffb-092c-4cae-a246-b33a3f2c4c51" />
 
 ---
 
@@ -124,7 +124,7 @@ Unlike permanent administrators, elevated permissions are automatically revoked 
 
 > **Figure 6. Just-in-Time Privileged Access Workflow**
 
-<img width="1536" height="1024" alt="Just-in-Time Privileged Access Workflow" src="https://github.com/user-attachments/assets/23c7746c-cb63-4356-9980-7d1c732fd827" />
+<img width="1536" height="1024" alt="Diagram: just-in-time privileged access workflow" src="https://github.com/user-attachments/assets/23c7746c-cb63-4356-9980-7d1c732fd827" />
 
 **Privilege elevation process**
 

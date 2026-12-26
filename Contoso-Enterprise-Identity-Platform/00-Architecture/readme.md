@@ -14,7 +14,7 @@ Rather than focusing on a single technology, this project demonstrates how multi
 
 > **Enterprise Identity Platform**
 
-<img width="1536" height="1024" alt="Screenshot: Architecture Diagram" src="https://github.com/user-attachments/assets/81fa6ef8-1037-451d-9606-eaa7e8bd4057" />
+<img width="1536" height="1024" alt="Diagram: Contoso enterprise identity platform architecture" src="https://github.com/user-attachments/assets/81fa6ef8-1037-451d-9606-eaa7e8bd4057" />
 
 ---
 
